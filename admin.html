@@ -1,0 +1,319 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Painel Admin • Mesão do Desespero IV</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700;800&family=JetBrains+Mono:wght@500;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="./css/styles.css" />
+</head>
+<body>
+  <header class="navbar">
+    <div class="container navbar-inner">
+      <a href="./index.html" class="brand">
+        <div class="brand-mark">ADM</div>
+        <div class="brand-text">
+          <span class="brand-title">PAINEL DA ORGANIZAÇÃO</span>
+          <span class="brand-sub">Mesão do Desespero IV • Controle PIX &amp; Mesas</span>
+        </div>
+      </a>
+      <div class="nav-actions">
+        <span id="dbModeBadge" class="badge badge-waitlist">Conectando...</span>
+        <a href="./placar.html" target="_blank" rel="noopener noreferrer" class="btn btn-outline btn-sm">📺 Tela de Apresentação</a>
+        <a href="./index.html" class="btn btn-ghost btn-sm">← Ver Site Público</a>
+        <button id="logoutBtn" class="btn btn-rose btn-sm hidden" type="button">Sair</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="section" style="padding-top: 38px;">
+    <div class="container">
+      <!-- Firebase Local Warning -->
+      <div id="localModeBanner" class="hero-alert hidden" style="margin-bottom: 22px;">
+        <span>ℹ️</span>
+        <div>
+          <strong>Modo Teste Local:</strong> O Firebase ainda não foi configurado em <code class="font-mono">js/firebase-config.js</code>. Você já pode testar tudo agora neste navegador, e quando colar as chaves do Firebase os dados passam a sincronizar online em tempo real para todos os jogadores!
+        </div>
+      </div>
+
+      <!-- Login View -->
+      <section id="loginView" class="card card-highlight" style="max-width: 440px; margin: 40px auto;">
+        <div style="text-align: center; margin-bottom: 18px;">
+          <span class="badge badge-gold">Acesso Restrito</span>
+          <h1 style="font-size: 24px; color: var(--gold-light); margin: 10px 0 6px;">Login do Organizador</h1>
+          <p style="color: var(--text-secondary); font-size: 14px; margin: 0;">
+            Entre para liberar pagamentos PIX, gerenciar a fila de múltiplos de 4 e configurar a chave PIX.
+          </p>
+        </div>
+
+        <div id="loginError" class="alert-box alert-error hidden"></div>
+
+        <form id="loginForm" style="display: flex; flex-direction: column; gap: 14px;">
+          <div class="form-group">
+            <label for="adminPasswordInput">Senha de Administrador</label>
+            <input type="password" id="adminPasswordInput" placeholder="Digite a senha..." required autocomplete="current-password" />
+          </div>
+          <button type="submit" class="btn btn-gold btn-lg" style="width: 100%;">Entrar no Painel</button>
+        </form>
+      </section>
+
+      <!-- Dashboard View -->
+      <section id="dashboardView" class="hidden">
+        <div style="display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 14px; margin-bottom: 24px;">
+          <div>
+            <h1 style="font-size: 26px; color: var(--gold-light); margin-bottom: 4px;">Gestão de Inscrições &amp; PIX</h1>
+            <p style="color: var(--text-secondary); font-size: 14px; margin: 0;">
+              Libere quem já pagou o PIX e acompanhe automaticamente o fechamento de mesas em múltiplos de 4.
+            </p>
+          </div>
+          <div style="display: flex; flex-wrap: wrap; gap: 10px;">
+            <button id="seedTestBtn" class="btn btn-ghost btn-sm" type="button">🧪 Gerar 28 Inscritos (Teste)</button>
+            <button id="clearTestBtn" class="btn btn-rose btn-sm hidden" type="button">🗑️ Limpar Testes</button>
+            <button id="copyWhatsappListBtn" class="btn btn-outline btn-sm" type="button">📋 Copiar Lista p/ WhatsApp</button>
+          </div>
+        </div>
+
+        <!-- KPIs -->
+        <div class="kpi-strip">
+          <div class="kpi-card">
+            <div class="kpi-label">Mesas Fechadas (4/4)</div>
+            <div class="kpi-value" id="admClosedTables">0</div>
+            <div class="kpi-sub" id="admLockedPlayers">0 jogadores garantidos</div>
+          </div>
+          <div class="kpi-card">
+            <div class="kpi-label">PIX Confirmados</div>
+            <div class="kpi-value" id="admConfirmed">0</div>
+            <div class="kpi-sub" id="admRevenue">R$ 0,00 arrecadados</div>
+          </div>
+          <div class="kpi-card">
+            <div class="kpi-label">Pendentes de PIX</div>
+            <div class="kpi-value" id="admPending" style="color: #fcd34d;">0</div>
+            <div class="kpi-sub">Aguardando sua liberação</div>
+          </div>
+          <div class="kpi-card">
+            <div class="kpi-label">Na Fila (Esperando 4)</div>
+            <div class="kpi-value" id="admNextTable">0</div>
+            <div class="kpi-sub" id="admWaitlistSub">Esperando completar uma mesa (4 pessoas)</div>
+          </div>
+        </div>
+
+        <!-- Main Section Tabs -->
+        <div class="admin-tabs">
+          <button class="tab-btn active" data-section="inscritos" type="button">👥 Inscritos &amp; Liberação PIX</button>
+          <button class="tab-btn" data-section="mesas" type="button">🃏 Visualizar Mesas (4/4)</button>
+          <button class="tab-btn" data-section="rodadas" type="button">🏆 Rodadas &amp; Pontuação</button>
+          <button class="tab-btn" data-section="config" type="button">⚙️ Configurar PIX &amp; Evento</button>
+        </div>
+
+        <!-- Tab 1: Registrations Table -->
+        <div id="sec-inscritos">
+          <div class="filter-bar">
+            <div class="admin-tabs" style="margin-bottom: 0;" id="statusFilterTabs">
+              <button class="tab-btn active" data-filter="all" type="button">Todos (<span id="cntAll">0</span>)</button>
+              <button class="tab-btn" data-filter="pendente_pix" type="button">⏳ Pendente PIX (<span id="cntPending">0</span>)</button>
+              <button class="tab-btn" data-filter="confirmado" type="button">✓ Confirmados (<span id="cntConfirmed">0</span>)</button>
+              <button class="tab-btn" data-filter="esperando_mesa" type="button">🪑 Fila: Esperando 4 (<span id="cntQueue">0</span>)</button>
+              <button class="tab-btn" data-filter="cancelado" type="button">✕ Cancelados (<span id="cntCancelled">0</span>)</button>
+            </div>
+            <input type="text" id="adminSearchInput" placeholder="Buscar nome, apelido, código ou WhatsApp..." style="max-width: 320px;" />
+          </div>
+
+          <div class="data-table-wrap">
+            <table class="data-table">
+              <thead>
+                <tr>
+                  <th>Código / Data</th>
+                  <th>Jogador</th>
+                  <th>WhatsApp</th>
+                  <th>Deck / Bracket</th>
+                  <th>Status &amp; Mesa</th>
+                  <th>Ações de Liberação</th>
+                </tr>
+              </thead>
+              <tbody id="adminTableBody">
+                <tr>
+                  <td colspan="6" style="text-align: center; color: var(--text-muted); padding: 30px;">
+                    Carregando inscritos...
+                  </td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <!-- Tab 2: Tables Preview -->
+        <div id="sec-mesas" class="hidden">
+          <div class="tables-grid" id="adminTablesGrid"></div>
+        </div>
+
+        <!-- Tab 3: Rounds, Shuffling & Scoring -->
+        <div id="sec-rodadas" class="hidden">
+          <div class="card card-highlight" style="margin-bottom: 22px;">
+            <div style="display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 14px; margin-bottom: 16px;">
+              <div>
+                <h2 style="font-size: 20px; color: var(--gold-light); margin-bottom: 4px;">Controle de Rodadas, Sorteio &amp; Pontuação</h2>
+                <p style="color: var(--text-secondary); font-size: 13.5px; margin: 0;">
+                  Embaralhe as mesas das 3 primeiras rodadas quando quiser e lance os pontos separados de cada jogador e os pontos da dupla juntos.
+                </p>
+              </div>
+              <a href="./placar.html" target="_blank" rel="noopener noreferrer" class="btn btn-gold btn-sm">📺 Abrir Tela de Apresentação ↗</a>
+            </div>
+
+            <div class="admin-tabs" id="roundSelectTabs" style="margin-bottom: 16px;">
+              <button class="tab-btn active" data-round="1" type="button">Rodada 1</button>
+              <button class="tab-btn" data-round="2" type="button">Rodada 2</button>
+              <button class="tab-btn" data-round="3" type="button">Rodada 3</button>
+              <button class="tab-btn" data-round="4" type="button">Rodada 4 (Final)</button>
+            </div>
+
+            <div style="display: flex; flex-wrap: wrap; align-items: center; gap: 10px;">
+              <button id="shuffleRoundBtn" class="btn btn-gold" type="button">🎲 Embaralhar Mesas da Rodada 1</button>
+              <button id="generatePlayoffBtn" class="btn btn-gold hidden" type="button">🏆 Gerar Play-off da Final (por Ranking)</button>
+              <button id="setActiveRoundBtn" class="btn btn-outline" type="button">📺 Exibir Rodada 1 na Tela de Apresentação</button>
+              <button id="clearRoundBtn" class="btn btn-rose btn-sm hidden" type="button">🗑️ Limpar Rodada 1</button>
+              <button id="clearAllRoundsBtn" class="btn btn-rose btn-sm" type="button">🧹 Zerar Todas as Rodadas</button>
+              <span id="roundLiveStatusBadge" class="badge badge-confirmed hidden">● Exibindo esta rodada no Telão</span>
+            </div>
+
+            <div id="finalRoundNotice" class="hero-alert hidden" style="margin-top: 16px;">
+              <span>🏆</span>
+              <div>
+                <strong>Play-off da 4ª Rodada (por Ranking das Rodadas 1–3):</strong> Mesa 1 (<strong>1º e 2º vs 3º e 4º</strong> — vale Campeão e 2º lugar), Mesa 2 (<strong>5º e 6º vs 7º e 8º</strong> — vale 3º e 4º lugar), e assim por diante!
+              </div>
+            </div>
+          </div>
+
+          <div id="roundTablesContainer" style="display: flex; flex-direction: column; gap: 18px;"></div>
+
+          <div id="roundByeBox" class="card hidden" style="margin-top: 18px;">
+            <strong style="color: var(--gold-light);">Jogadores sem mesa nesta rodada (sobra do múltiplo de 4):</strong>
+            <div id="roundByeList" style="color: var(--text-secondary); font-size: 14px; margin-top: 6px;"></div>
+          </div>
+
+          <!-- Ranking Geral Preview -->
+          <div class="card" style="margin-top: 24px;">
+            <h3 style="color: var(--gold-light); margin-bottom: 12px;">🏆 Ranking Geral Individual (Soma das Rodadas)</h3>
+            <div class="data-table-wrap">
+              <table class="data-table">
+                <thead>
+                  <tr>
+                    <th>#</th>
+                    <th>Jogador</th>
+                    <th>R1</th>
+                    <th>R2</th>
+                    <th>R3</th>
+                    <th>Final</th>
+                    <th>Total Geral</th>
+                  </tr>
+                </thead>
+                <tbody id="adminLeaderboardBody"></tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+
+        <!-- Tab 4: Settings -->
+        <div id="sec-config" class="hidden">
+          <div class="card card-highlight">
+            <h2 style="font-size: 20px; color: var(--gold-light); margin-bottom: 6px;">Configurações do PIX &amp; Campeonato</h2>
+            <p style="color: var(--text-secondary); font-size: 14px; margin-top: 0; margin-bottom: 20px;">
+              As alterações salvas aqui atualizam imediatamente o QR Code PIX, a chave exibida e os textos do site público.
+            </p>
+
+            <div id="settingsAlert" class="alert-box hidden"></div>
+
+            <form id="settingsForm">
+              <div class="form-grid">
+                <div class="form-group">
+                  <label for="cfgPixKey">Chave PIX *</label>
+                  <input type="text" id="cfgPixKey" placeholder="CPF, e-mail, telefone ou chave aleatória" required />
+                </div>
+                <div class="form-group">
+                  <label for="cfgPixKeyType">Tipo da Chave PIX</label>
+                  <select id="cfgPixKeyType">
+                    <option value="CPF">CPF</option>
+                    <option value="Telefone">Telefone</option>
+                    <option value="E-mail">E-mail</option>
+                    <option value="Chave Aleatória">Chave Aleatória</option>
+                    <option value="CNPJ">CNPJ</option>
+                    <option value="Chave PIX">Chave PIX</option>
+                  </select>
+                </div>
+                <div class="form-group">
+                  <label for="cfgPixBeneficiary">Nome do Beneficiário PIX</label>
+                  <input type="text" id="cfgPixBeneficiary" placeholder="Ex: Daniel Brasil" />
+                </div>
+                <div class="form-group">
+                  <label for="cfgPixCity">Cidade do Beneficiário (sem acento)</label>
+                  <input type="text" id="cfgPixCity" placeholder="Ex: SAO PAULO" />
+                </div>
+                <div class="form-group full">
+                  <label for="cfgPixCustomPayload">PIX Copia e Cola fixo do banco (opcional — se vazio, geramos automaticamente pela chave acima)</label>
+                  <textarea id="cfgPixCustomPayload" rows="2" placeholder="Cole aqui apenas se preferir usar um código Copia e Cola gerado pelo app do seu banco"></textarea>
+                </div>
+
+                <div class="form-group">
+                  <label for="cfgEntryFee">Valor da Inscrição (R$)</label>
+                  <input type="number" id="cfgEntryFee" step="0.01" min="0" />
+                </div>
+                <div class="form-group">
+                  <label for="cfgDeadline">Prazo de Pagamento</label>
+                  <input type="text" id="cfgDeadline" placeholder="07/12" />
+                </div>
+                <div class="form-group">
+                  <label for="cfgEventDate">Data do Evento</label>
+                  <input type="text" id="cfgEventDate" placeholder="13/12" />
+                </div>
+                <div class="form-group">
+                  <label for="cfgEventTime">Horário</label>
+                  <input type="text" id="cfgEventTime" placeholder="08:30" />
+                </div>
+
+                <div class="form-group">
+                  <label for="cfgOrgName">Nome do Organizador</label>
+                  <input type="text" id="cfgOrgName" placeholder="Daniel Brasil" />
+                </div>
+                <div class="form-group">
+                  <label for="cfgOrgWhatsapp">WhatsApp do Organizador (para receber comprovantes)</label>
+                  <input type="tel" id="cfgOrgWhatsapp" placeholder="Ex: 11999999999" />
+                </div>
+
+                <div class="form-group">
+                  <label for="cfgRulesName">Contato de Dúvidas de Regras</label>
+                  <input type="text" id="cfgRulesName" placeholder="Victor Brasil" />
+                </div>
+                <div class="form-group">
+                  <label for="cfgNewPassword">Alterar Senha do Admin (opcional)</label>
+                  <input type="password" id="cfgNewPassword" placeholder="Deixe vazio para manter a atual" />
+                </div>
+
+                <div class="form-group full">
+                  <label class="checkbox-row">
+                    <input type="checkbox" id="cfgRegistrationsOpen" />
+                    <span><strong>Inscrições abertas</strong> no site público (desmarque para pausar novas inscrições)</span>
+                  </label>
+                </div>
+
+                <div class="form-group full">
+                  <button type="submit" class="btn btn-gold btn-lg">Salvar Configurações</button>
+                </div>
+              </div>
+            </form>
+          </div>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <div class="toast-container" id="toastContainer"></div>
+
+  <!-- Firebase Compat SDK -->
+  <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
+  <script src="./js/firebase-config.js"></script>
+  <script src="./js/tournament-core.js"></script>
+  <script src="./js/admin.js"></script>
+</body>
+</html>
