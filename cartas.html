@@ -1,0 +1,194 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>Cartas (Gamechangers &amp; Banidas) • Mesão do Desespero IV</title>
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="Cartas (Gamechangers &amp; Banidas) • Mesão do Desespero IV" />
+  <meta property="og:description" content="Consulte a lista de Gamechangers (máx. 3) e Cartas Banidas do Torneio Commander." />
+  <meta property="og:image" content="assets/og-banner.jpg" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:image" content="assets/og-banner.jpg" />
+  <link rel="icon" href="./assets/og-banner.jpg" type="image/jpeg" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700;800&family=JetBrains+Mono:wght@500;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="./css/styles.css?v=4" />
+  <style>
+    .cards-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+      gap: 12px;
+    }
+
+    .mtg-card-item {
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 8px;
+      padding: 14px 16px;
+      border-radius: 12px;
+      background: linear-gradient(170deg, rgba(23, 17, 43, 0.94), rgba(13, 9, 26, 0.98));
+      border: 1px solid var(--gold-border);
+      cursor: pointer;
+      text-align: left;
+      width: 100%;
+      font-family: inherit;
+      color: var(--text-primary);
+      transition: transform 0.16s ease, border-color 0.18s ease, box-shadow 0.18s ease;
+    }
+
+    .mtg-card-item:hover {
+      transform: translateY(-2px);
+      border-color: var(--gold-border-strong);
+      box-shadow: 0 10px 26px rgba(0, 0, 0, 0.45);
+    }
+
+    .mtg-card-item.is-banned {
+      border-color: rgba(244, 63, 94, 0.3);
+    }
+
+    .mtg-card-item.is-banned:hover {
+      border-color: rgba(244, 63, 94, 0.65);
+    }
+
+    .mtg-card-name {
+      font-weight: 700;
+      font-size: 14.5px;
+      color: var(--gold-light);
+      line-height: 1.3;
+    }
+
+    .mtg-card-item.is-banned .mtg-card-name {
+      color: #fecdd3;
+    }
+
+    .mtg-card-note {
+      font-size: 12px;
+      color: var(--text-muted);
+      line-height: 1.35;
+    }
+
+    .card-preview-img {
+      width: 100%;
+      max-width: 310px;
+      height: auto;
+      border-radius: 14px;
+      display: block;
+      margin: 14px auto;
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.72);
+      border: 1px solid var(--gold-border-strong);
+    }
+  </style>
+</head>
+<body class="has-mobile-nav">
+  <header class="navbar">
+    <div class="container navbar-inner">
+      <a href="./index.html" class="brand">
+        <div class="brand-mark">IV</div>
+        <div class="brand-text">
+          <span class="brand-title">MESÃO DO DESESPERO</span>
+          <span class="brand-sub">Cartas • Gamechangers &amp; Banidas</span>
+        </div>
+      </a>
+
+      <nav class="nav-links" aria-label="Navegação principal">
+        <a href="./index.html#mesas">Mesas &amp; Fila</a>
+        <a href="./index.html#inscricao">Inscrição PIX</a>
+        <a href="./cartas.html" style="color: var(--gold-bright);">Cartas</a>
+        <a href="./placar.html">Placar ao Vivo</a>
+        <a href="./index.html#regulamento">Regulamento</a>
+      </nav>
+
+      <div class="nav-actions">
+        <a href="./index.html#inscricao" class="btn btn-gold btn-sm">Inscrever-se</a>
+      </div>
+    </div>
+  </header>
+
+  <main class="section" style="padding-top: 40px;">
+    <div class="container">
+      <div class="section-header" style="margin-bottom: 28px;">
+        <span class="section-tag">Deck Building • Bracket 1, 2 e 3</span>
+        <h1 class="section-title">Cartas do Regulamento</h1>
+        <p class="section-desc">
+          Consulte rapidamente quais cartas contam como <strong>Gamechanger (máx. 3 no deck)</strong> e quais estão <strong>Banidas</strong> no Mesão do Desespero IV. Clique em qualquer carta para ver a imagem oficial!
+        </p>
+      </div>
+
+      <!-- Rules Summary Strip -->
+      <div class="rules-grid" style="margin-bottom: 26px;">
+        <div class="card" style="padding: 18px 20px;">
+          <div style="display: flex; align-items: center; justify-content: space-between; gap: 10px; margin-bottom: 8px; flex-wrap: wrap;">
+            <strong style="color: var(--gold-light); font-family: 'Cinzel', serif; font-size: 16px;">⚡ Gamechangers (Máx. 3)</strong>
+            <a id="ligaGcLink" href="https://www.ligamagic.com.br/?view=dks/deck&id=10091984" target="_blank" rel="noopener noreferrer" class="btn btn-outline btn-sm">Lista no LigaMagic ↗</a>
+          </div>
+          <p style="margin: 0; font-size: 13.5px; color: var(--text-secondary);">
+            Lista oficial da Wizards + <strong>Sol Ring</strong> e <strong>todas as Moxes</strong> consideradas como Gamechanger. Máximo de <strong>3 por deck</strong>.
+          </p>
+        </div>
+
+        <div class="card" style="padding: 18px 20px;">
+          <div style="display: flex; align-items: center; justify-content: space-between; gap: 10px; margin-bottom: 8px; flex-wrap: wrap;">
+            <strong style="color: #fda4af; font-family: 'Cinzel', serif; font-size: 16px;">🚫 Banidas &amp; Land Denial</strong>
+            <a id="ligaBanLink" href="https://www.ligamagic.com.br/?view=dks/deck&id=10091982" target="_blank" rel="noopener noreferrer" class="btn btn-rose btn-sm">Lista no LigaMagic ↗</a>
+          </div>
+          <p style="margin: 0; font-size: 13.5px; color: var(--text-secondary);">
+            Lista oficial de banidas + cartas que ferem a Bracket 3 (<em>Massive Land Denial</em> / destruir ou travar terrenos). Dúvidas? Consulte <strong>Victor Brasil</strong>.
+          </p>
+        </div>
+      </div>
+
+      <!-- Filter & Search Bar -->
+      <div class="filter-bar">
+        <div class="admin-tabs" id="cardsTabBar" style="margin-bottom: 0;">
+          <button class="tab-btn active" data-tab="gamechangers" type="button">⚡ Gamechangers (<span id="cntGc">0</span>)</button>
+          <button class="tab-btn" data-tab="banned" type="button">🚫 Banidas &amp; Land Denial (<span id="cntBan">0</span>)</button>
+          <button class="tab-btn" data-tab="all" type="button">📋 Todas (<span id="cntAllCards">0</span>)</button>
+        </div>
+        <input type="text" id="cardSearchInput" placeholder="🔎 Pesquisar carta (ex: Sol Ring, Armageddon, Rhystic...)" style="max-width: 360px;" />
+      </div>
+
+      <div id="cardsGrid" class="cards-grid"></div>
+    </div>
+  </main>
+
+  <footer class="footer">
+    <div class="container">
+      <div style="margin-bottom: 8px; color: var(--gold-light); font-family: 'Cinzel', serif; font-weight: 700;">
+        TORNEIO COMMANDER: MESÃO DO DESESPERO – IV EDIÇÃO
+      </div>
+      <div>
+        Dúvidas sobre legalidade de alguma carta? Pergunte ao <strong>Victor Brasil</strong> • <a href="./index.html">Voltar ao site</a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Card Image Preview Modal (Lazy Loaded on Click) -->
+  <div class="modal-backdrop" id="cardPreviewModal" role="dialog" aria-modal="true" aria-labelledby="previewCardTitle">
+    <div class="modal" style="max-width: 430px; text-align: center;">
+      <button class="modal-close" id="closeCardPreview" aria-label="Fechar">&times;</button>
+      <div id="previewCardBadge" style="margin-bottom: 8px;"></div>
+      <h2 id="previewCardTitle" style="font-size: 20px; color: var(--gold-light); margin-bottom: 4px;">Carta</h2>
+      <p id="previewCardNote" style="font-size: 13px; color: var(--text-secondary); margin: 0 0 10px;"></p>
+      <div id="previewImgLoading" style="padding: 36px 0; color: var(--text-muted); font-size: 13.5px;">Carregando arte oficial da carta...</div>
+      <img id="previewCardImg" class="card-preview-img hidden" alt="Imagem oficial da carta de Magic" />
+      <div style="margin-top: 14px;">
+        <a id="previewLigaLink" href="#" target="_blank" rel="noopener noreferrer" class="btn btn-outline btn-sm">Ver no LigaMagic ↗</a>
+      </div>
+    </div>
+  </div>
+
+  <nav class="mobile-bottom-nav" aria-label="Menu rápido mobile">
+    <a href="./index.html" class="mobile-nav-item"><span class="m-icon">🏠</span><span>Início</span></a>
+    <a href="./index.html#mesas" class="mobile-nav-item"><span class="m-icon">🪑</span><span>Mesas</span></a>
+    <a href="./cartas.html" class="mobile-nav-item active"><span class="m-icon">🃏</span><span>Cartas</span></a>
+    <a href="./placar.html" class="mobile-nav-item"><span class="m-icon">🏆</span><span>Ao Vivo</span></a>
+    <a href="./index.html#inscricao" class="mobile-nav-item"><span class="m-icon">✍️</span><span>Inscrever</span></a>
+  </nav>
+
+  <script src="./js/cards-data.js"></script>
+  <script src="./js/cartas.js"></script>
+</body>
+</html>
